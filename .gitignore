@@ -1,0 +1,72 @@
+# ── Python ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# .env files hold secrets locally — NEVER commit them
+# .env.example is committed (shows structure, no real values)
+.env
+.env.*
+!.env.example
+
+# ── Terraform ───────────────────────────────────────────
+# tfstate contains plaintext secrets (DB passwords, tokens)
+# One leaked tfstate = full AWS account compromise
+*.tfstate
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+
+# tfvars hold real values (account IDs, secrets)
+# tfvars.example is committed (shows structure, no real values)
+*.tfvars
+!*.tfvars.example
+
+# ── Kubernetes ──────────────────────────────────────────
+# Never commit real Secret manifests
+# Use sealed-secrets or external-secrets operator instead
+*-secret.yaml
+*secret*.yaml
+!*secret*example*
+!*secret*template*
+
+# kubeconfig contains cluster credentials
+kubeconfig
+*.kubeconfig
+
+# ── AWS ─────────────────────────────────────────────────
+.aws/
+credentials
+aws-exports.js
+
+# ── Docker ──────────────────────────────────────────────
+*.tar
+.docker/
+
+# ── IDE ─────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── OS ──────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs & temp ─────────────────────────────────────────
+*.log
+logs/
+tmp/
+temp/
+.cache/
+
+# ── Test coverage ───────────────────────────────────────
+.coverage
+htmlcov/
+.pytest_cache/
